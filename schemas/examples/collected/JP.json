@@ -1,0 +1,45 @@
+[
+  {
+    "id": "x7Kp2mQ9",
+    "name": {
+      "ja": "サンプル新宿",
+      "ja-Latn": "Sanpuru Shinjuku",
+      "en": "Sample Shinjuku"
+    },
+    "country": "JP",
+    "region": {
+      "ja": "東京都",
+      "en": "Tokyo"
+    },
+    "city": {
+      "ja": "新宿区",
+      "en": "Shinjuku"
+    },
+    "address": {
+      "ja": "新宿3丁目"
+    },
+    "coordinates": {
+      "lat": 35.69,
+      "lng": 139.7
+    },
+    "cabinets": [
+      {
+        "game": "beatmania-iidx",
+        "model": "lightning",
+        "version": "32 Pinky Crush",
+        "units": 2
+      }
+    ],
+    "openingHours": {
+      "en": "Daily"
+    },
+    "sources": {
+      "allnet": {
+        "storeId": "1234"
+      },
+      "eamusement": {
+        "fdesc": "sample"
+      }
+    }
+  }
+]

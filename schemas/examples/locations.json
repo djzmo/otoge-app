@@ -1,0 +1,52 @@
+[
+  {
+    "id": "x7Kp2mQ9",
+    "name": {
+      "ja": "サンプル新宿",
+      "ja-Latn": "Sanpuru Shinjuku",
+      "en": "Sample Shinjuku"
+    },
+    "country": "JP",
+    "region": {
+      "ja": "東京都",
+      "en": "Tokyo"
+    },
+    "city": {
+      "ja": "新宿区",
+      "en": "Shinjuku"
+    },
+    "address": {
+      "ja": "新宿3丁目"
+    },
+    "coordinates": {
+      "lat": 35.6901,
+      "lng": 139.702
+    },
+    "cabinets": [
+      {
+        "game": "beatmania-iidx",
+        "model": "lightning",
+        "version": "32 Pinky Crush",
+        "units": 2
+      },
+      {
+        "game": "chunithm"
+      }
+    ],
+    "links": {
+      "allnet": "https://example.org/arcades/1234"
+    }
+  },
+  {
+    "id": "Za89rL3N",
+    "name": {
+      "en": "Example Arcade"
+    },
+    "country": "JP",
+    "cabinets": [
+      {
+        "game": "chunithm"
+      }
+    ]
+  }
+]

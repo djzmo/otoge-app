@@ -11,16 +11,19 @@ directly. Pages does not distribute the iOS binary.
 | `web.yml` | Web or contract changes | Check types, lint, test and build |
 | `ios.yml` | iOS or contract changes | Build and test on a standard macOS runner |
 | `pipeline.yml` | Pipeline, data or contract changes | Test, validate and dry-run export |
-| `update-data.yml` | Scheduled or manual | Collect and validate, commit changes, request deployment |
+| `update-data.yml` | Scheduled or manual | Open a data PR when collection changes |
 | `deploy.yml` | Release changes or explicit invocation | Build and publish the complete site |
 
 Before enabling automation, choose the production branch and Pages base URL.
 Scheduled workflows run from the default branch. Keep v3 previews separate
 from production while the rewrite is in progress.
 
-A scheduled update should skip publication when the data is unchanged. After
-a change, explicitly invoke deployment for the updated commit. Do not depend
-on a bot-authored push to trigger a second workflow.
+Open a pull request for every changed collection. Auto-merge only routine
+updates after required validation passes. Potential duplicates, suspicious
+removals and conflicting overrides block automatic merging and require human
+review. Preserve the curated ID for confirmed duplicates. Publish only from
+the merged revision. Explicitly arrange checks and deployment for bot changes;
+do not depend on a workflow token triggering another workflow by push.
 
 ## Site layout
 

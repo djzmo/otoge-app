@@ -1,0 +1,18 @@
+[
+  {
+    "id": "beatmania-iidx",
+    "name": "beatmania IIDX",
+    "publisher": "Konami",
+    "models": [
+      {
+        "id": "lightning",
+        "name": "LIGHTNING MODEL"
+      }
+    ]
+  },
+  {
+    "id": "chunithm",
+    "name": "CHUNITHM",
+    "models": []
+  }
+]

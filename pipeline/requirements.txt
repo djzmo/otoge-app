@@ -1,0 +1,4 @@
+jsonschema[format-nongpl]>=4.23,<5
+langcodes>=3.4,<4
+pycountry>=24.6
+typing-extensions>=4.12,<5

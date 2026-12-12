@@ -5,10 +5,9 @@ a different layout. There is no repository-wide install or build step.
 
 ## Current milestone
 
-The next deliverable is the [data contract](docs/data-pipeline.md). Start with
-small examples of locations, cabinets, games, corrections and a release manifest.
-Include a multilingual store and a store without coordinates. Agree on stable
-identifiers and required fields before migrating the full dataset.
+Next: migrate v1 data and build the [pipeline](docs/data-pipeline.md).
+Follow the [catalog contract](schemas/README.md) and run its model checks.
+Use [curated records](data/README.md) for stores missing from providers.
 
 ## Making a change
 

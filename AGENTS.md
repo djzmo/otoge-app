@@ -28,7 +28,12 @@ filters. Preserve the behavior without porting Redis or the API.
   Xcode. `pipeline/`: Python. Run commands inside the affected project.
 - No Lerna, workspace manager, root package manifest or shared runtime package.
   Use JSON Schema and hand-written models. No server is required for search.
-- Keep collector output and manual overrides separate. Never edit generated
+- Follow the [v1 catalog contract](schemas/README.md). Change the schemas,
+  fixtures and hand-written Python, Swift and TypeScript models together.
+  Run the contract checks linked there. Keep provider IDs out of client JSON.
+- Keep `data/collected/`, `data/curated/` and `data/overrides/` separate.
+  Automated changes require PRs. Flag possible duplicates for human review;
+  preserve the curated ID when merging. Never edit generated
   Pages files to correct data. Preserve stable IDs across refreshes.
 - Keep both clients compatible with the published contract. Check all selected
   games before deciding whether a nearby search radius has results.

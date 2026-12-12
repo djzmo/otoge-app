@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-12T00:00:00Z",
+  "files": {
+    "locations": {
+      "path": "locations.json",
+      "sha256": "3f7bd6974eb39b4bad80ca3fece953e1a0574906ebf6e53246b5f2c752c3d90f"
+    },
+    "games": {
+      "path": "games.json",
+      "sha256": "04a0e0819841e06b9dd0e116a523457634a23e020fd39a0e2fdedf7e6b44fddb"
+    }
+  }
+}

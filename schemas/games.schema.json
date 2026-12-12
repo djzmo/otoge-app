@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://otoge.app/schemas/v1/games.schema.json",
+  "type": "array",
+  "items": {
+    "$ref": "game.schema.json"
+  },
+  "uniqueItems": true
+}

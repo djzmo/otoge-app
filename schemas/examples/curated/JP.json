@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Za89rL3N",
+    "name": {
+      "en": "Example Arcade"
+    },
+    "country": "JP",
+    "cabinets": [
+      {
+        "game": "chunithm"
+      }
+    ]
+  }
+]

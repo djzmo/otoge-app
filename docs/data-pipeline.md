@@ -6,9 +6,10 @@ reproducible from a checkout without contacting upstream services.
 
 ## Inputs and outputs
 
-| Planned path | Ownership |
+| Path | Ownership |
 | --- | --- |
-| `data/locations/JP.json` | Collector output for Japan, tracked in Git |
+| `data/collected/JP.json` | Collector output for Japan, tracked in Git |
+| `data/curated/JP.json` | Independently maintained locations |
 | `data/overrides/JP.json` | Human corrections for Japan, tracked in Git |
 | `data/games.json` | Reviewed game metadata, tracked in Git |
 | `schemas/` | JSON Schema definitions for inputs and published files |
@@ -27,17 +28,18 @@ catalog global so a search can cross borders.
    references and coordinate ranges before updating tracked data.
 4. Apply overrides by stable location ID to a copy of the normalized records.
    Report unknown targets or conflicting edits before publication.
-5. Validate the merged catalog, export compact JSON and compute checksums over
+5. Combine with curated stores. Flag likely duplicates for review using names,
+   addresses and proximity. On confirmed merges, preserve the curated ID.
+   Convert provider references to official links when possible and strip sources.
+6. Validate the merged catalog, export compact JSON and compute checksums over
    the final bytes. Build the manifest last. See [deployment](deployment.md).
 
 For example, to correct a misplaced arcade pin, store the corrected coordinates
 in the country's override file. A later collection can change that arcade's
 cabinet list without undoing the pin correction.
 
-## Contract decisions for the next milestone
+## Available now
 
-Define location and game IDs that survive renames and coordinate corrections.
-Specify how to represent missing coordinates, optional cabinet counts and
-alternate names. Decide how overrides distinguish an omitted field from a
-field that should be cleared. Capture each decision in a schema and a small
-example before importing v1 data.
+See the [schemas and fixtures](../schemas/README.md) and
+[validation commands](../pipeline/README.md). Collection, duplicate detection,
+override application and publication are planned.

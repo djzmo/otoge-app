@@ -3,18 +3,19 @@
 Find nearby arcades that have the rhythm games you want to play. Search by
 store name or address, or start from your location and filter by game.
 
-**v3 status:** Repository foundation only. The apps, data pipeline, schemas
-and deployment workflows are planned. There is nothing to install or run yet.
+**v3 status:** The [catalog contract](schemas/README.md), hand-written models
+and [offline validation](pipeline/README.md) are ready. Data migration,
+collection, app interfaces and deployment workflows are still planned.
 The original web app on `main` is the reference for search behavior.
 
 ## Repository map
 
-| Planned path | Purpose |
+| Path | Purpose |
 | --- | --- |
 | `web/` | React, TypeScript and Vite web app |
 | `ios/` | Native SwiftUI and UIKit app |
 | `pipeline/` | Python tools to collect, validate and export arcade data |
-| `data/` | Normalized locations by country, manual corrections and game metadata |
+| `data/` | [Collected and curated locations, overrides and games](data/README.md) |
 | `schemas/` | JSON Schema contracts for source and published data |
 | `.github/workflows/` | Project checks, scheduled data updates and Pages deployment |
 

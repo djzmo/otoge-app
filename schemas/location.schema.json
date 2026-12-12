@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://otoge.app/schemas/v1/location.schema.json",
+  "$defs": {
+    "base": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "country": {
+          "$ref": "common.schema.json#/$defs/country"
+        },
+        "region": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "city": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "address": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "coordinates": {
+          "$ref": "common.schema.json#/$defs/coordinates"
+        },
+        "access": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "openingHours": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "links": {
+          "$ref": "common.schema.json#/$defs/links"
+        },
+        "cabinets": {
+          "type": "array",
+          "items": {
+            "$ref": "cabinet.schema.json"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "country",
+        "cabinets"
+      ]
+    }
+  },
+  "$ref": "#/$defs/base",
+  "unevaluatedProperties": false
+}

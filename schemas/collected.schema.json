@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://otoge.app/schemas/v1/collected.schema.json",
+  "type": "array",
+  "items": {
+    "allOf": [
+      {
+        "$ref": "location.schema.json#/$defs/base"
+      },
+      {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sources"
+          }
+        },
+        "required": [
+          "sources"
+        ]
+      }
+    ],
+    "unevaluatedProperties": false
+  },
+  "uniqueItems": true
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "x7Kp2mQ9",
+    "set": {
+      "coordinates": {
+        "lat": 35.6901,
+        "lng": 139.702
+      }
+    },
+    "remove": [
+      "openingHours"
+    ],
+    "addCabinets": [
+      {
+        "game": "chunithm"
+      }
+    ]
+  }
+]

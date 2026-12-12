@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://otoge.app/schemas/v1/override.schema.json",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "set": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "region": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "city": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "address": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "coordinates": {
+          "$ref": "common.schema.json#/$defs/coordinates"
+        },
+        "access": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "openingHours": {
+          "$ref": "common.schema.json#/$defs/localized"
+        },
+        "links": {
+          "$ref": "common.schema.json#/$defs/links"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "remove": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "region",
+          "city",
+          "address",
+          "coordinates",
+          "access",
+          "openingHours",
+          "links"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "addCabinets": {
+      "type": "array",
+      "items": {
+        "$ref": "cabinet.schema.json"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "removeCabinets": {
+      "type": "array",
+      "items": {
+        "$ref": "cabinet.schema.json"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "additionalProperties": false,
+  "minProperties": 2
+}
