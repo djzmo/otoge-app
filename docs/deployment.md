@@ -4,7 +4,21 @@ GitHub Actions will assemble one GitHub Pages site from the Vite build and
 the [Python export](data-pipeline.md). The iOS app reads the public data
 directly. Pages does not distribute the iOS binary.
 
-## Planned workflows
+## Collection automation
+
+[Update data](../.github/workflows/update-data.yml) runs daily at 07:00 JST
+(22:00 UTC) on the default branch. Manual dispatch accepts provider and country.
+GitHub Actions needs permission to create pull requests. Enable squash merging
+for routine updates. Branch protection still applies. A pending catalog PR
+pauses new proposals. Close or merge it before resuming automation.
+
+The job validates and exports before automatic merging. New coverage, large
+drops, failed scopes, removals and possible matches require manual review.
+Invalid proposals are for repair only; revalidate them before merging.
+[Catalog CI](../.github/workflows/pipeline.yml) validates contributor PRs;
+bot changes also run checks directly in the update job.
+
+## Workflow map (web, iOS and Pages planned)
 
 | Workflow | When | Responsibility |
 | --- | --- | --- |

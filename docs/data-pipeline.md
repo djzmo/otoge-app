@@ -1,45 +1,60 @@
-# Data pipeline
+# Data lifecycle
 
-The Python project will support the same operations locally and in GitHub
-Actions. Collection needs network access. Validation and export should be
-reproducible from a checkout without contacting upstream services.
+[Run the CLI](../pipeline/README.md) to collect or validate the
+[source catalog](../data/README.md). Country files are the reviewable result.
+Only the [public export](../schemas/README.md) belongs on Pages.
 
-## Inputs and outputs
+## Collection and reconciliation
 
-| Path | Ownership |
-| --- | --- |
-| `data/collected/JP.json` | Collector output for Japan, tracked in Git |
-| `data/curated/JP.json` | Independently maintained locations |
-| `data/overrides/JP.json` | Human corrections for Japan, tracked in Git |
-| `data/games.json` | Reviewed game metadata, tracked in Git |
-| `schemas/` | JSON Schema definitions for inputs and published files |
-| `_site/data/v1/` | Generated public files, excluded from Git |
+See [provider coverage and feasibility](provider-research.md).
 
-Use one file per country code for locations and overrides. Keep the published
-catalog global so a search can cross borders.
+The ALL.Net adapter discovers games and countries from the locator. The
+e-amusement adapter covers 47 Japanese prefectures and checks each result
+count across pages. Requests run sequentially with throttling and bounded
+retries. A failed, malformed or completely empty provider-country batch
+cannot advance absence timers or replace that scope. A discovery failure
+skips the provider. Other successful batches can still be proposed.
 
-## Processing order
+The baseline is Git commit `2f9708e9bc1e5dec830e9d26ffe1a311099a3e83`.
+Only current listings create locations. A unique historical provider ID
+can restore romanizations for unchanged fields. Reusing old coordinates
+also requires matching normalized name and address. Never publish an old
+cabinet or store solely because it appeared in v1.
 
-1. Fetch upstream records, starting with ALL.Net. Fail the update if collection
-   is incomplete; a failed request must not erase a country's locations.
-2. Normalize names, coordinates and cabinet records. Preserve alternate names
-   and source identifiers. Sort consistently to keep Git diffs reviewable.
-3. Validate normalized records against their schemas. Check unique IDs, game
-   references and coordinate ranges before updating tracked data.
-4. Apply overrides by stable location ID to a copy of the normalized records.
-   Report unknown targets or conflicting edits before publication.
-5. Combine with curated stores. Flag likely duplicates for review using names,
-   addresses and proximity. On confirmed merges, preserve the curated ID.
-   Convert provider references to official links when possible and strip sources.
-6. Validate the merged catalog, export compact JSON and compute checksums over
-   the final bytes. Build the manifest last. See [deployment](deployment.md).
+Matching compares normalized names and addresses, distance, floors and
+historical pairs. A strong one-to-one match can join a new record to an
+existing ID. Conflicting floors, competing matches and curated candidates
+go to review. Previously assigned distinct IDs never merge automatically.
 
-For example, to correct a misplaced arcade pin, store the corrected coordinates
-in the country's override file. A later collection can change that arcade's
-cabinet list without undoing the pin correction.
+## Git-tracked state
 
-## Available now
+- `identities.json`: provider:country:store key to permanent location ID.
+  Keep retired keys for reappearances.
+- `sightings.json`: per-source records, first observation and pending
+  absences. Healthy unchanged records do not generate daily timestamp diffs.
+- `matches.json`: put a review pair key, exactly as reported, against the
+  string `separate` to reject a match. Confirm a merge by assigning both
+  provider keys the same ID and reconciling any overrides. For a curated
+  match retain its ID, transfer corrections, then remove the curated copy.
+  Rebuild the proposal before publishing.
+- `geocoding.json` under state: cached coordinates by country and normalized
+  address. For local geocoding supply exact address points in the separate
+  `data/geocoding.json` array, each with country, address, lat and lng.
+  Use only redistributable data. Clear affected cache entries after corrections.
 
-See the [schemas and fixtures](../schemas/README.md) and
-[validation commands](../pipeline/README.md). Collection, duplicate detection,
-override application and publication are planned.
+Manual overrides take priority over current provider coordinates, historical
+coordinates and local lookup. Unknown coordinates stay absent. The Geocoder
+interface allows optional adapters later. No external geocoder is configured.
+
+## Grace periods
+
+First absence starts day zero. Each later successful observation date
+in Japan advances the clock once. Failures, skipped dates and repeats do
+not advance it. A reappearance resets the clock. Missing cabinets expire
+after seven days when another remains. If all sources disappear, retain
+the location until all have been missing for 30 days and require approval
+of the removal PR. Do not publish an unreviewed proposal.
+
+Export combines collected and curated locations, applies explicit operations
+to collected records, strips sources and state, and validates the public
+catalog. Official links are retained. A stale override stops validation.

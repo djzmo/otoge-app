@@ -5,7 +5,7 @@ a different layout. There is no repository-wide install or build step.
 
 ## Current milestone
 
-Next: migrate v1 data and build the [pipeline](docs/data-pipeline.md).
+Verify remaining provider coverage with the [pipeline](pipeline/README.md).
 Follow the [catalog contract](schemas/README.md) and run its model checks.
 Use [curated records](data/README.md) for stores missing from providers.
 
@@ -26,7 +26,7 @@ For documentation, follow the relative links and run `git diff --check` for
 unstaged changes or `git diff --cached --check` for staged changes. Git diff
 does not include untracked files. Review new files separately.
 
-Once projects exist, use their documented checks. Search changes should run
+Use the documented project checks. Search changes should run
 the same example queries on both platforms. Data changes should pass schema
 validation and produce a reviewed export diff. Keep generated files, credentials
 and local editor settings out of commits.

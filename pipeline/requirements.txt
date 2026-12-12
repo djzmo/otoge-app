@@ -2,3 +2,6 @@ jsonschema[format-nongpl]>=4.23,<5
 langcodes>=3.4,<4
 pycountry>=24.6
 typing-extensions>=4.12,<5
+beautifulsoup4>=4.12,<5
+requests>=2.32,<3
+rapidfuzz>=3.9,<4

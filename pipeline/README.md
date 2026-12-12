@@ -1,19 +1,35 @@
-# Python catalog tools
+# Python catalog pipeline
 
-Use Python 3.10 or later. Run from `pipeline/`:
+Run from `pipeline/` with Python 3.10+ and a Git checkout containing the v1
+baseline. No keys or root-level installation are required.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python src/otoge/validate.py
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests
+export PYTHONPATH=src
+.venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m otoge.cli validate
+.venv/bin/python -m otoge.cli export
 ```
 
-Validation reads the repository's [source data](../data/README.md) offline.
-Tests also exercise the [example catalog](../schemas/README.md) and its
-checksums. The source registry starts empty; passing source validation does
-not mean it is ready to publish.
+Validation and export run offline. Export builds `../_site/data/v1/` with
+checksums and rejects empty catalogs. To collect from official sites, run
+**one** of the following on a clean working tree:
 
-[models.py](src/otoge/models.py) defines wire types for validated dictionaries.
-Use [validate.py](src/otoge/validate.py) at file boundaries. Collection,
-migration, applying corrections and export are future pipeline work.
+```sh
+.venv/bin/python -m otoge.cli collect
+.venv/bin/python -m otoge.cli collect --provider eamusement --country JP
+.venv/bin/python -m otoge.cli collect --provider allnet
+```
+
+Collection takes several minutes. If the pinned v1 commit is missing from a
+shallow checkout, fetch the original main history first (`git fetch origin main`).
+Collection stages data locally and writes validated proposals to `data/collected`
+and `data/state`. Inspect the diff and any `dist/review.md` before committing.
+After editing identities or match decisions, run
+`.venv/bin/python -m otoge.cli rebuild` to regenerate country files without
+fetching or advancing absence clocks. Re-run validation and export after
+resolving conflicts. No command pushes to GitHub.
+
+See [data lifecycle](../docs/data-pipeline.md), [model checks](../schemas/README.md)
+and [automation](../docs/deployment.md).

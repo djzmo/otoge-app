@@ -38,6 +38,14 @@ filters. Preserve the behavior without porting Redis or the API.
 - Keep both clients compatible with the published contract. Check all selected
   games before deciding whether a nearby search radius has results.
 
+## Pipeline work
+
+See [commands](pipeline/README.md) and [lifecycle](docs/data-pipeline.md).
+Prefer offline tests and export. Live collection rewrites tracked state and
+can take several minutes. Never infer closure from failed or skipped batches.
+Keep the 07:00 JST schedule and 7/30 successful-day thresholds in sync with
+the tests and workflows. Do not publish state, review proposals or raw HTML.
+
 ## Before handing off
 
 Read the affected project's README if present. Until a project has runnable

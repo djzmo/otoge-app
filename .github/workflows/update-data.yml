@@ -1,0 +1,82 @@
+name: Update arcade data
+on:
+  schedule:
+    - cron: '0 22 * * *' # 07:00 JST the following day
+  workflow_dispatch:
+    inputs:
+      provider:
+        type: choice
+        options: [both, allnet, eamusement]
+        default: both
+      country:
+        description: Optional two-letter country code
+        type: string
+
+concurrency:
+  group: catalog-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_BRANCH: automation/catalog
+      BASE_BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Protect pending manual decisions
+        id: pending
+        run: |
+          count=$(gh pr list --head "$HEAD_BRANCH" --state open --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" != 0 ]; then
+            echo "Existing catalog PR requires resolution." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Collect and validate
+        if: steps.pending.outputs.count == '0'
+        working-directory: pipeline
+        env:
+          PYTHONPATH: src
+          PROVIDER: ${{ inputs.provider }}
+          COUNTRY: ${{ inputs.country }}
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests
+          args=()
+          if [[ -n "$PROVIDER" && "$PROVIDER" != both ]]; then args+=(--provider "$PROVIDER"); fi
+          if [[ -n "$COUNTRY" ]]; then args+=(--country "$COUNTRY"); fi
+          python -m otoge.cli collect --review-conflicts "${args[@]}" | tee "$GITHUB_STEP_SUMMARY"
+          if ! grep -q 'Validation blocked:' dist/review.md 2>/dev/null; then
+            python -m otoge.cli export
+          fi
+        shell: bash
+      - name: Propose changed data
+        if: steps.pending.outputs.count == '0'
+        run: |
+          git add -- data/collected data/state
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$HEAD_BRANCH"
+          git commit -m "Refresh arcade catalog"
+          git push --force-with-lease origin "HEAD:refs/heads/$HEAD_BRANCH"
+          git diff --stat HEAD^ HEAD > "$RUNNER_TEMP/body"
+          if test -f pipeline/dist/review.md; then
+            cat pipeline/dist/review.md >> "$RUNNER_TEMP/body"
+          fi
+          url=$(gh pr create --base "$BASE_BRANCH" --head "$HEAD_BRANCH" --title "Refresh arcade catalog" --body-file "$RUNNER_TEMP/body")
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          if ! test -f pipeline/dist/review.md; then
+            gh pr merge "$url" --squash --match-head-commit "$(git rev-parse HEAD)"
+          fi

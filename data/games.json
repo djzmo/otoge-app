@@ -1,1 +1,107 @@
-[]
+[
+  {
+    "id": "beatmania-iidx",
+    "name": "beatmania IIDX",
+    "publisher": "Konami",
+    "models": [
+      {
+        "id": "lightning",
+        "name": "LIGHTNING MODEL"
+      }
+    ]
+  },
+  {
+    "id": "chunithm",
+    "name": "CHUNITHM",
+    "publisher": "SEGA",
+    "models": []
+  },
+  {
+    "id": "dance-dance-revolution",
+    "name": "DanceDanceRevolution",
+    "publisher": "Konami",
+    "models": [
+      {
+        "id": "20th-anniversary",
+        "name": "20th anniversary model"
+      }
+    ]
+  },
+  {
+    "id": "dancerush-stardom",
+    "name": "DANCERUSH STARDOM",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "gitadora-drummania",
+    "name": "GITADORA DrumMania",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "gitadora-guitarfreaks",
+    "name": "GITADORA GuitarFreaks",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "jubeat",
+    "name": "jubeat",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "maimai",
+    "name": "maimai",
+    "publisher": "SEGA",
+    "models": []
+  },
+  {
+    "id": "maimai-dx",
+    "name": "maimai でらっくす",
+    "publisher": "SEGA",
+    "models": []
+  },
+  {
+    "id": "museca",
+    "name": "MÚSECA",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "ongeki",
+    "name": "オンゲキ",
+    "publisher": "SEGA",
+    "models": []
+  },
+  {
+    "id": "pop-n-music",
+    "name": "pop'n music",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "project-diva-arcade",
+    "name": "Hatsune Miku: Project DIVA Arcade",
+    "publisher": "SEGA",
+    "models": []
+  },
+  {
+    "id": "reflec-beat",
+    "name": "REFLEC BEAT",
+    "publisher": "Konami",
+    "models": []
+  },
+  {
+    "id": "sound-voltex",
+    "name": "SOUND VOLTEX",
+    "publisher": "Konami",
+    "models": [
+      {
+        "id": "valkyrie",
+        "name": "VALKYRIE MODEL"
+      }
+    ]
+  }
+]

@@ -4,8 +4,9 @@ Find nearby arcades that have the rhythm games you want to play. Search by
 store name or address, or start from your location and filter by game.
 
 **v3 status:** The [catalog contract](schemas/README.md), hand-written models
-and [offline validation](pipeline/README.md) are ready. Data migration,
-collection, app interfaces and deployment workflows are still planned.
+and [Python pipeline](pipeline/README.md) include a first e-amusement Japan
+snapshot. ALL.Net coverage still needs live verification. The app interfaces
+and Pages deployment are planned.
 The original web app on `main` is the reference for search behavior.
 
 ## Repository map
