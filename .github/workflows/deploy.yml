@@ -1,0 +1,16 @@
+name: Publish arcade catalog
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start v3 workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run deploy.yml --ref v3

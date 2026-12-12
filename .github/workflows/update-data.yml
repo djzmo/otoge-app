@@ -1,0 +1,26 @@
+name: Update arcade data
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        type: choice
+        options: [both, allnet, eamusement]
+        default: both
+      country:
+        description: Optional two-letter country code
+        type: string
+permissions:
+  actions: write
+
+jobs:
+  launch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start v3 workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROVIDER: ${{ inputs.provider }}
+          COUNTRY: ${{ inputs.country }}
+        run: gh workflow run update-data.yml --ref v3 -f provider="$PROVIDER" -f country="$COUNTRY"
