@@ -1,0 +1,35 @@
+# Local settings and credentials
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+
+# Local leftovers when switching from v2
+/packages/web/.next/
+/packages/web/next-env.d.ts
+
+# Web
+node_modules/
+/web/dist/
+/web/coverage/
+
+# Xcode and Swift
+DerivedData/
+xcuserdata/
+.build/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Generated output
+/pipeline/dist/
+/_site/
