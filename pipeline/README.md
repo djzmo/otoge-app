@@ -13,7 +13,10 @@ export PYTHONPATH=src
 ```
 
 Validation and export run offline. Export builds `../_site/data/v1/` with
-checksums and rejects empty catalogs. To collect from official sites, run
+content-hashed JSON and rejects empty catalogs. For a private local preview
+including the status pages, run `.venv/bin/python -m otoge.publish --preview`
+with the same PYTHONPATH and open `dist/preview/index.html`. This preview
+can display partial coverage. The live build is separate and gated. To collect from official sites, run
 **one** of the following on a clean working tree:
 
 ```sh

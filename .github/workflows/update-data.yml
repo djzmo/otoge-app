@@ -19,9 +19,11 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/v3'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
@@ -29,10 +31,10 @@ jobs:
       HEAD_BRANCH: automation/catalog
       BASE_BRANCH: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Protect pending manual decisions
@@ -64,10 +66,14 @@ jobs:
       - name: Propose changed data
         if: steps.pending.outputs.count == '0'
         run: |
-          git add -- data/collected data/state
+          git add -- data/collected data/state data/coverage.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          publish=false
+          if ! git diff --cached --quiet -- data/collected data/coverage.json; then
+            publish=true
+          fi
           git switch -c "$HEAD_BRANCH"
           git commit -m "Refresh arcade catalog"
           git push --force-with-lease origin "HEAD:refs/heads/$HEAD_BRANCH"
@@ -79,4 +85,7 @@ jobs:
           echo "$url" >> "$GITHUB_STEP_SUMMARY"
           if ! test -f pipeline/dist/review.md; then
             gh pr merge "$url" --squash --match-head-commit "$(git rev-parse HEAD)"
+            if [[ "$publish" == true ]]; then
+              gh workflow run deploy.yml --ref "$BASE_BRANCH"
+            fi
           fi

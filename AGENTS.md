@@ -46,6 +46,13 @@ can take several minutes. Never infer closure from failed or skipped batches.
 Keep the 07:00 JST schedule and 7/30 successful-day thresholds in sync with
 the tests and workflows. Do not publish state, review proposals or raw HTML.
 
+## Pages releases
+
+See [deployment](docs/deployment.md). Keep manual dispatch inputs on main
+and v3 aligned. Never use preview output as a Pages artifact. The public
+manifest uses hash-qualified filenames; retain the last three distinct
+catalogs, not the last three workflow runs.
+
 ## Before handing off
 
 Read the affected project's README if present. Until a project has runnable

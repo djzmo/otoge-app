@@ -17,7 +17,8 @@
           "type": "object",
           "properties": {
             "path": {
-              "const": "locations.json"
+              "type": "string",
+              "pattern": "^locations\\.[a-f0-9]{16}\\.json$"
             },
             "sha256": {
               "type": "string",
@@ -34,7 +35,8 @@
           "type": "object",
           "properties": {
             "path": {
-              "const": "games.json"
+              "type": "string",
+              "pattern": "^games\\.[a-f0-9]{16}\\.json$"
             },
             "sha256": {
               "type": "string",

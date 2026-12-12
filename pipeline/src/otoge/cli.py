@@ -118,18 +118,36 @@ def reconcile(root, batches, legacy, today, geocoders):
     return warnings + reviews
 
 
-def update(data, batches, legacy, today, geocoders, allow_conflicts=False):
+def update(
+    data, batches, legacy, today, geocoders, allow_conflicts=False, full_run=False
+):
     # Stage the entire proposal before touching tracked files.
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp) / "data"
         shutil.copytree(data, root)
         reviews = reconcile(root, batches, legacy, today, geocoders)
+        if full_run:
+            coverage = read(root / "coverage.json")
+            for provider in {key.split(":")[0] for key in batches}:
+                countries = sorted(
+                    key.split(":")[1]
+                    for key in batches
+                    if key.startswith(provider + ":")
+                )
+                if provider not in coverage:
+                    reviews.append(
+                        f"Verify initial full collection for {provider}: {countries}"
+                    )
+                    coverage[provider] = countries
+            write(root / "coverage.json", coverage)
         try:
             catalog(root)
         except (ValueError, ValidationError) as exc:
             if not allow_conflicts:
                 raise
             reviews.append("Validation blocked: " + str(exc)[:500])
+        if full_run:
+            shutil.copyfile(root / "coverage.json", data / "coverage.json")
         for folder in ("state", "collected"):
             for path in (root / folder).glob("*.json"):
                 dest = data / folder / path.name
@@ -177,6 +195,7 @@ def main():
         now.astimezone(ZoneInfo("Asia/Tokyo")).date().isoformat(),
         [Local(read(DATA / "geocoding.json"))],
         allow_conflicts=args.review_conflicts,
+        full_run=bool(batches) and not args.country and not failures,
     )
     if reviews or failures:
         REPORT.write_text(

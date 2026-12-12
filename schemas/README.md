@@ -13,8 +13,12 @@ source records. Schema IDs are logical identifiers resolved locally by the
 | Public catalog | [locations](locations.schema.json) | [locations](examples/locations.json) |
 | Release metadata | [manifest](manifest.schema.json) | [manifest](examples/manifest.json) |
 
-Examples are synthetic. The manifest hashes the exact bytes of the two public
-example files, including final newlines. Update hashes after editing them.
+Examples are synthetic. For local fixture imports, games.json and locations.json
+keep their simple names. The published paths insert the first 16 lowercase
+SHA-256 digits before .json. Hash the exact bytes including final newlines.
+Update the manifest example paths and checksums after editing the fixtures.
+Resolve paths relative to the manifest URL, verify the full SHA-256 and keep
+the last valid catalog if a download fails. Refresh the manifest on a 404.
 
 ## Identity and search
 

@@ -25,8 +25,9 @@ class ContractTests(unittest.TestCase):
         check_locations(self.rows, self.models)
         manifest = read(EXAMPLES / "manifest.json")
         validate("manifest", manifest)
-        for entry in manifest["files"].values():
-            content = (EXAMPLES / entry["path"]).read_bytes()
+        for name, entry in manifest["files"].items():
+            content = (EXAMPLES / f"{name}.json").read_bytes()
+            self.assertEqual(entry["path"], f"{name}.{entry['sha256'][:16]}.json")
             self.assertEqual(hashlib.sha256(content).hexdigest(), entry["sha256"])
 
     def test_private_fields_never_publish(self):

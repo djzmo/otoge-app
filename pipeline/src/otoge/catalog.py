@@ -51,10 +51,10 @@ def export(root, output, updated_at):
     for name, items in bundle.items():
         path = output / (name + ".json")
         write(path, items, compact=True)
-        files[name] = {
-            "path": path.name,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        }
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        filename = f"{name}.{digest[:16]}.json"
+        path.replace(output / filename)
+        files[name] = {"path": filename, "sha256": digest}
     manifest = dict(schemaVersion=1, updatedAt=updated_at, files=files)
     validate("manifest", manifest)
     write(output / "manifest.json", manifest)

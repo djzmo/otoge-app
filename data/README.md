@@ -6,6 +6,7 @@ for development and [validate](../pipeline/README.md) before submitting changes.
 
 | Path | What belongs here |
 | --- | --- |
+| `coverage.json` | Reviewed initial provider scopes required for publication |
 | `games.json` | Games and their cabinet models |
 | `collected/JP.json` | Automatically refreshed Japanese stores with source IDs |
 | `curated/JP.json` | Independently maintained Japanese stores |
